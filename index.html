@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Spendly – Expense Tracker</title>
+  <meta name="description" content="Track income and expenses offline with Spendly." />
+  <meta name="theme-color" content="#6C5CE7" />
+
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" href="icon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="icon.svg" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app">
+
+    <!-- Header -->
+    <header class="header">
+      <div>
+        <p class="hello">Welcome back 👋</p>
+        <h1>Spendly</h1>
+      </div>
+      <div class="header-actions">
+        <button id="addBtn" class="btn-add" type="button">＋ Add Transaction</button>
+        <button id="installBtn" class="icon-btn install" hidden title="Install app">⬇</button>
+        <button id="exportBtn" class="icon-btn" title="Export CSV">📄</button>
+        <button id="themeBtn" class="icon-btn" title="Toggle theme">🌙</button>
+      </div>
+    </header>
+
+    <div class="layout">
+
+      <!-- Left column: balance + chart -->
+      <aside class="side">
+        <section class="balance-card">
+          <span class="label">Total Balance</span>
+          <h2 id="balance">₹0.00</h2>
+          <div class="summary">
+            <div class="pill income">
+              <span class="arrow">↓</span>
+              <div><small>Income</small><strong id="totalIncome">₹0</strong></div>
+            </div>
+            <div class="pill expense">
+              <span class="arrow">↑</span>
+              <div><small>Expenses</small><strong id="totalExpense">₹0</strong></div>
+            </div>
+          </div>
+        </section>
+
+        <section class="card">
+          <h3>Spending Breakdown</h3>
+          <div class="chart-wrap">
+            <canvas id="chart" width="180" height="180"></canvas>
+            <ul id="legend" class="legend"></ul>
+          </div>
+          <p id="chartEmpty" class="empty-small" hidden>No expenses yet to chart.</p>
+        </section>
+      </aside>
+
+      <!-- Right column: transactions -->
+      <main class="main">
+        <section class="card">
+          <div class="row-between">
+            <h3>Transactions</h3>
+            <div class="chips" id="filters">
+              <button class="chip active" data-filter="all">All</button>
+              <button class="chip" data-filter="income">Income</button>
+              <button class="chip" data-filter="expense">Expense</button>
+            </div>
+          </div>
+          <ul id="list" class="list"></ul>
+          <div id="empty" class="empty" hidden>
+            <div class="empty-emoji">🪙</div>
+            <p>No transactions yet.<br />Tap <b>+</b> to add your first one!</p>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Floating Action Button (mobile) -->
+  <button id="fab" class="fab" aria-label="Add transaction">+</button>
+
+  <!-- Bottom sheet on mobile, centered modal on desktop -->
+  <div id="overlay" class="overlay"></div>
+  <div id="sheet" class="sheet" aria-hidden="true">
+    <div class="handle"></div>
+    <div class="sheet-head">
+      <h3>New Transaction</h3>
+      <button type="button" id="closeBtn" class="close-btn" aria-label="Close">✕</button>
+    </div>
+
+    <form id="form" autocomplete="off">
+      <div class="segmented">
+        <button type="button" class="seg active expense" data-type="expense">Expense</button>
+        <button type="button" class="seg income" data-type="income">Income</button>
+      </div>
+
+      <label class="field">
+        <span>Amount (₹)</span>
+        <input type="number" id="amount" inputmode="decimal" min="0.01" step="0.01" placeholder="0.00" required />
+      </label>
+
+      <label class="field">
+        <span>Category</span>
+        <select id="category" required></select>
+      </label>
+
+      <label class="field">
+        <span>Note</span>
+        <input type="text" id="note" maxlength="40" placeholder="e.g. Lunch with friends" />
+      </label>
+
+      <label class="field">
+        <span>Date</span>
+        <input type="date" id="date" required />
+      </label>
+
+      <button type="submit" class="btn-primary">Save Transaction</button>
+    </form>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
